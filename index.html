@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de Assinaturas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Validador de Assinaturas</h1>
+        </header>
+
+        <main>
+            <!-- Seção para Salvar Assinatura -->
+            <section id="save-section" class="section">
+                <h2>Salvar Nova Assinatura</h2>
+                <div class="input-group">
+                    <label for="name-input">Nome:</label>
+                    <input type="text" id="name-input" placeholder="Digite o nome completo">
+                </div>
+                <div class="canvas-container">
+                    <canvas id="signature-canvas" width="400" height="200"></canvas>
+                </div>
+                <div class="button-group">
+                    <button id="clear-btn" class="btn btn-secondary">Limpar</button>
+                    <button id="save-btn" class="btn btn-primary">Salvar Assinatura</button>
+                </div>
+                <div id="save-message" class="message"></div>
+            </section>
+
+            <!-- Seção para Validar Assinatura -->
+            <section id="validate-section" class="section">
+                <h2>Validar Assinatura</h2>
+                <div class="input-group">
+                    <label for="search-input">Buscar por Nome:</label>
+                    <input type="text" id="search-input" placeholder="Digite o nome para buscar">
+                    <button id="search-btn" class="btn btn-primary">Buscar</button>
+                </div>
+                
+                <div id="validation-result" class="hidden">
+                    <div class="comparison-container">
+                        <div class="signature-comparison">
+                            <div class="signature-item">
+                                <h3>Assinatura Salva</h3>
+                                <canvas id="reference-canvas" width="400" height="200"></canvas>
+                            </div>
+                            <div class="signature-item">
+                                <h3>Nova Assinatura para Comparação</h3>
+                                <canvas id="comparison-canvas" width="400" height="200"></canvas>
+                                <button id="clear-comparison-btn" class="btn btn-secondary">Limpar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="validation-message" class="message"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Módulos JavaScript -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/signature-capture.js"></script>
+    <script type="module" src="js/database.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
